@@ -107,22 +107,21 @@ public class JwtConfig {
             Long restauranteId = ((Number) restauranteClaim).longValue();
 
             var vinculoOptional = vinculoUsuarioRepository
-                .findByIdAndUsuario_Id(vinculoId, usuarioId);
+            .findByIdAndUsuario_IdAndRestaurante_IdAndAtivoTrueAndUsuario_AtivoTrueAndRestaurante_AtivoTrue(
+                vinculoId,
+                usuarioId,
+                restauranteId
+            );
 
             if (vinculoOptional.isEmpty()) {
-                return falha("Vínculo não encontrado para este usuário.");
+                return falha(
+                    "Vínculo, usuário ou restaurante inativo ou não correspondente."
+                );
             }
 
             VinculoUsuario vinculo = vinculoOptional.get();
 
-            if (!vinculo.isAtivo()) {
-                return falha("Vínculo do usuário está inativo.");
-            }
-
-            if (!vinculo.getRestaurante().isAtivo()) {
-                return falha("Restaurante inativo.");
-            }
-
+           
             if (!vinculo.getRestaurante().getId().equals(restauranteId)) {
                 return falha("Restaurante não corresponde ao vínculo.");
             }

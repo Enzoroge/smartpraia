@@ -34,4 +34,11 @@ public interface VinculoUsuarioRepository
         Long usuarioId,
         Long restauranteId
     );
+
+    @EntityGraph(attributePaths = {"usuario", "restaurante"})
+    Optional<VinculoUsuario> findByIdAndUsuario_IdAndRestaurante_IdAndAtivoTrueAndUsuario_AtivoTrueAndRestaurante_AtivoTrue(
+        Long vinculoId,
+        Long usuarioId,
+        Long restauranteId
+    );
 }
